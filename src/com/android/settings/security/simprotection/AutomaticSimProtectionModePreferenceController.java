@@ -18,6 +18,7 @@ package com.android.settings.security.simprotection;
 
 import android.app.KeyguardManager;
 import android.content.Context;
+import android.telephony.SubscriptionInfo;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
@@ -62,7 +63,8 @@ public class AutomaticSimProtectionModePreferenceController
         }
 
         // Gray out Automatic Mode for eSIMs
-        if (mSubscriptionManager.getActiveSubscriptionInfo(mSubId).isEmbedded()) {
+        SubscriptionInfo subInfo = mSubscriptionManager.getActiveSubscriptionInfo(mSubId);
+        if (subInfo != null && subInfo.isEmbedded()) {
             return DISABLED_DEPENDENT_SETTING;
         }
 
