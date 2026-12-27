@@ -72,7 +72,7 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
         preferenceHierarchy(context) {
             +ScalarLogoPreference()
             +FirmwareVersionDetailPreference()
-            +LineageVersionDetailPreference()
+            +ScalarVersionPreference()
             +ScalarMaintainerPreference()
             +SecurityPatchLevelPreference()
             +LineageVendorSecurityPatchLevelPreference()

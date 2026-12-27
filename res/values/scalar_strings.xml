@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scalar_maintainer">Maintainer</string>
+    <string name="scalar_version">Scalar version</string>
 
     <!-- Per-app volume -->
     <string name="app_volume">App volume</string>
