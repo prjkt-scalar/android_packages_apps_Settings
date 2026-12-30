@@ -42,9 +42,6 @@ class ScalarVersionPreference :
         preference.isCopyingEnabled = true
     }
 
-    override fun getSummary(context: Context): CharSequence {
-        val codename = SystemProperties.get("ro.scalar.codename", context.getString(R.string.unknown))
-        val buildType = SystemProperties.get("ro.lineage.releasetype", "UNOFFICIAL")
-        return "$codename - $buildType"
-    }
+    override fun getSummary(context: Context): CharSequence =
+        SystemProperties.get("ro.scalar.version", context.getString(R.string.unknown))
 }
