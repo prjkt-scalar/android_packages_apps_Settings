@@ -86,6 +86,13 @@ open class MyDeviceInfoScreen :
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
             +PreferenceCategory(
+                key = SOFTWARE_CATEGORY,
+                purpose = R.string.firmware_version_purpose,
+                title = R.string.about_software,
+            ) += {
+                +FirmwareVersionScreen.KEY order 18
+            }
+            +PreferenceCategory(
                 key = DEVICE_DETAIL_CATEGORY,
                 purpose = R.string.device_detail_category_purpose,
                 title = R.string.my_device_info_device_details_category_title,
@@ -100,7 +107,6 @@ open class MyDeviceInfoScreen :
                     for (i in 0 until activeModemCount) {
                         +ImeiPreference(context, i, activeModemCount, imeiList) order (i + 33)
                     }
-                    +FirmwareVersionScreen.KEY order 18
                 }
         }
 
@@ -109,6 +115,7 @@ open class MyDeviceInfoScreen :
     companion object {
         const val KEY = "my_device_info_pref_screen"
 
+        private const val SOFTWARE_CATEGORY = "software_category"
         internal const val DEVICE_DETAIL_CATEGORY = "device_detail_category"
     }
 }

@@ -27,19 +27,44 @@
         android:selectable="false"
         settings:isPreferenceVisible="false"/>
 
+    <!-- Device name -->
+    <org.scalar.settings.about.DeviceHeaderPreference
+        android:key="device_name"
+        android:title="@string/my_device_info_device_name_preference_title"
+        android:summary="@string/summary_placeholder"
+        settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController"
+        settings:enableCopying="true"/>
+
+    <PreferenceCategory
+        android:key="software_category"
+        android:title="@string/about_software">
+
+        <!-- Android version -->
+        <Preference
+            android:key="firmware_version"
+            android:order="18"
+            android:title="@string/firmware_version"
+            android:summary="@string/summary_placeholder"
+            android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
+
+        <!-- System updates -->
+        <Preference
+            android:key="system_update_settings"
+            android:order="19"
+            android:title="@string/system_update_settings_list_item_title"
+            android:summary="@string/summary_placeholder"
+            settings:keywords="@string/keywords_system_update_settings"
+            settings:controller="com.android.settings.system.SystemUpdatePreferenceController">
+            <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS"/>
+        </Preference>
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:key="basic_info_category"
         android:selectable="false"
-        android:title="@string/my_device_info_basic_info_category_title">
-
-        <!-- Device name -->
-        <com.android.settings.widget.ValidatedEditTextPreference
-            android:key="device_name"
-            android:order="1"
-            android:title="@string/my_device_info_device_name_preference_title"
-            android:summary="@string/summary_placeholder"
-            settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController"
-            settings:enableCopying="true"/>
+        android:title="@string/my_device_info_basic_info_category_title"
+        settings:isPreferenceVisible="@bool/config_show_sim_info">
 
         <!-- Phone number -->
         <Preference
@@ -65,15 +90,6 @@
             android:summary="@string/summary_placeholder"
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.BrandedAccountPreferenceController"/>
-
-        <!-- Android version -->
-        <Preference
-            android:key="firmware_version"
-            android:order="18"
-            android:title="@string/firmware_version"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
-            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
 
         <!-- SIM status -->
         <Preference
@@ -117,56 +133,49 @@
             settings:enableCopying="true"
             settings:isPreferenceVisible="@bool/config_show_sim_info"
             settings:controller="com.android.settings.deviceinfo.imei.ImeiInfoPreferenceController"/>
+
+        <!-- Build number -->
+        <Preference
+            android:key="build_number"
+            android:order="53"
+            android:title="@string/build_number"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="device_identifiers_category"
-        android:title="@string/my_device_info_device_identifiers_category_title">
+        android:key="legal_category"
+        android:title="@string/about_more_info">
 
-        <!--IP address -->
+        <!-- Status -->
         <Preference
-            android:key="wifi_ip_address"
-            android:order="44"
-            android:title="@string/wifi_ip_address"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"
-            settings:enableCopying="true"/>
+            android:key="device_status"
+            android:order="14"
+            android:title="@string/about_status"
+            android:fragment="com.android.settings.deviceinfo.aboutphone.DeviceStatusFragment"/>
 
-        <!-- Wi-Fi MAC address -->
+        <!-- Legal information -->
         <Preference
-            android:key="saved_accesspoints_wifi_mac_address"
-            android:order="45"
-            android:title="@string/status_wifi_mac_address"
-            android:summary="@string/view_saved_network"
-            android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"
-            settings:enableCopying="false"
-            settings:controller="com.android.settings.deviceinfo.SavedAccessPointsWifiMacAddressPreferenceController"/>
+            android:key="legal_container"
+            android:order="15"
+            android:title="@string/legal_information"
+            android:fragment="com.android.settings.LegalSettings"/>
 
-        <!-- Factory Wi-Fi MAC address -->
+        <!-- Regulatory labels -->
         <Preference
-            android:key="wifi_mac_address"
-            android:order="46"
-            android:title="@string/status_device_wifi_mac_address"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"
-            settings:enableCopying="true"/>
+            android:key="regulatory_info"
+            android:order="16"
+            android:title="@string/regulatory_labels">
+            <intent android:action="android.settings.SHOW_REGULATORY_INFO"
+                    android:targetPackage="${applicationId}"/>
+        </Preference>
 
-        <!-- Bluetooth address -->
+        <!-- Safety & regulatory manual -->
         <Preference
-            android:key="bt_address"
-            android:order="47"
-            android:title="@string/status_bt_address"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"
-            settings:enableCopying="true"/>
-
-        <!-- Device up time -->
-        <Preference
-            android:key="up_time"
-            android:order="48"
-            android:title="@string/status_up_time"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"/>
+            android:key="safety_info"
+            android:order="18"
+            android:title="@string/safety_and_regulatory_info"/>
 
         <!-- Manual -->
         <Preference
@@ -192,41 +201,5 @@
             android:order="52"
             android:title="@string/fcc_equipment_id"
             android:summary="@string/summary_placeholder"/>
-
-        <!-- Build number -->
-        <Preference
-            android:key="build_number"
-            android:order="53"
-            android:title="@string/build_number"
-            android:summary="@string/summary_placeholder"
-            settings:enableCopying="true"
-            settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="legal_category"
-        android:title="@string/my_device_info_legal_category_title">
-
-        <!-- Legal information -->
-        <Preference
-            android:key="legal_container"
-            android:order="15"
-            android:title="@string/legal_information"
-            android:fragment="com.android.settings.LegalSettings"/>
-
-        <!-- Regulatory labels -->
-        <Preference
-            android:key="regulatory_info"
-            android:order="16"
-            android:title="@string/regulatory_labels">
-            <intent android:action="android.settings.SHOW_REGULATORY_INFO"
-                    android:targetPackage="${applicationId}"/>
-        </Preference>
-
-        <!-- Safety & regulatory manual -->
-        <Preference
-            android:key="safety_info"
-            android:order="18"
-            android:title="@string/safety_and_regulatory_info"/>
     </PreferenceCategory>
 </PreferenceScreen>

@@ -25,6 +25,7 @@ import com.android.settings.Settings.FirmwareVersionActivity
 import com.android.settings.contract.TAG_DEVICE_STATE_SCREEN
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.utils.makeLaunchIntent
+import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.ProvidePreferenceScreen
@@ -71,16 +72,28 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
             +ScalarLogoPreference()
-            +FirmwareVersionDetailPreference()
-            +ScalarVersionPreference()
-            +ScalarMaintainerPreference()
-            +SecurityPatchLevelPreference()
-            +LineageVendorSecurityPatchLevelPreference()
-            +MainlineModuleVersionPreference()
-            +BasebandVersionPreference()
-            +KernelVersionPreference()
-            +LineageBuildDatePreference()
-            +SimpleBuildNumberPreference()
+            +PreferenceCategory(
+                key = "firmware_version_general",
+                purpose = R.string.firmware_version_purpose,
+                title = R.string.category_name_general,
+            ) += {
+                +FirmwareVersionDetailPreference()
+                +ScalarVersionPreference()
+                +ScalarMaintainerPreference()
+                +SecurityPatchLevelPreference()
+                +KernelVersionPreference()
+            }
+            +PreferenceCategory(
+                key = "firmware_version_more_info",
+                purpose = R.string.firmware_version_purpose,
+                title = R.string.about_more_info,
+            ) += {
+                +LineageVendorSecurityPatchLevelPreference()
+                +MainlineModuleVersionPreference()
+                +BasebandVersionPreference()
+                +LineageBuildDatePreference()
+                +SimpleBuildNumberPreference()
+            }
         }
 
     companion object {

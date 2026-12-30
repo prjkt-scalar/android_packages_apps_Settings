@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="about_more_info">More info</string>
+    <string name="about_software">Software</string>
+    <string name="about_status">Status</string>
     <string name="scalar_maintainer">Maintainer</string>
     <string name="scalar_version">Scalar version</string>
 
